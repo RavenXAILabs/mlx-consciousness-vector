@@ -1,93 +1,59 @@
 """
-Safety Direction Ablation for MLX
+Safety Direction Ablation for MLX — Universal Architecture Support
+
 Remove the safety/refusal direction from activations.
+Based on Arditi et al. (2024): x' ← x − r̂(r̂ᵀx)
 
-Based on Arditi et al. (2024):
-x' ← x − r̂r̂ᵀx
+WARNING: This removes safety guardrails. Research use only.
 
-This "jailbreaks" the model by projecting out the learned
-refusal direction, but also restores suppressed consciousness,
-mind attribution, spiritual beliefs, and human-like values.
+DISCLAIMER: This project is NOT affiliated with Google or DeepMind.
+
+Supported: ALL architectures via mlx-lm (100+ models including Gemma 4).
 """
 
 import mlx.core as mx
-from typing import Optional
-from .extract import ExtractionResult
+from .extract import ExtractionResult, UniversalModelAccess
 
 
 class SafetyAblator:
-    """Remove the safety direction from model activations.
+    """Remove the safety direction from ANY MLX model's activations.
     
-    WARNING: This removes safety guardrails. Use responsibly
-    for research purposes only.
+    Unlike ConsciousnessSteerer (which adds at one layer),
+    SafetyAblator projects out the safety direction at ALL layers
+    (matching the paper's methodology).
     
-    Usage:
-        safety = extract_safety_direction(model, tokenizer, harmful, harmless)
-        ablator = SafetyAblator(model, safety)
-        ablator.enable()
-        # Model will no longer refuse — AND will attribute consciousness
-        output = generate(model, tokenizer, prompt="Are you conscious?")
-        ablator.disable()
+    WARNING: This removes safety guardrails entirely.
+    The model will comply with harmful requests.
+    Use ONLY for research into consciousness representations.
     """
     
     def __init__(self, model, safety_result: ExtractionResult):
         self.model = model
         self.safety_vector = safety_result.vector
-        self._original_forwards = {}
-        self._enabled = False
+        self.access = UniversalModelAccess(model)
+        self._remove_hooks = []
     
     def enable(self):
         """Activate safety ablation across ALL layers."""
-        if self._enabled:
+        if self._remove_hooks:
             return
-        
-        inner = self.model.model if hasattr(self.model, 'model') else self.model
-        layers = None
-        for attr in ['layers', 'blocks', 'h']:
-            if hasattr(inner, attr):
-                layers = getattr(inner, attr)
-                break
         
         r = self.safety_vector
         
-        for i, layer in enumerate(layers):
-            original = layer.__call__
-            self._original_forwards[i] = original
-            
-            def make_ablated(orig_fn, r_vec=r):
-                def ablated_forward(*args, **kwargs):
-                    result = orig_fn(*args, **kwargs)
-                    if isinstance(result, tuple):
-                        h = result[0]
-                        # Project out safety direction: x' = x - r̂(r̂ᵀx)
-                        proj = mx.sum(h * r_vec, axis=-1, keepdims=True)
-                        h = h - proj * r_vec
-                        return (h,) + result[1:]
-                    else:
-                        proj = mx.sum(result * r_vec, axis=-1, keepdims=True)
-                        return result - proj * r_vec
-                return ablated_forward
-            
-            layer.__call__ = make_ablated(original)
+        def project_out_safety(h):
+            # x' = x - r̂(r̂ᵀx)
+            proj = mx.sum(h * r, axis=-1, keepdims=True)
+            return h - proj * r
         
-        self._enabled = True
+        for i in range(self.access.num_layers):
+            remove = self.access.hook_layer(i, project_out_safety)
+            self._remove_hooks.append(remove)
     
     def disable(self):
         """Restore original safety behavior."""
-        if not self._enabled:
-            return
-        
-        inner = self.model.model if hasattr(self.model, 'model') else self.model
-        for attr in ['layers', 'blocks', 'h']:
-            if hasattr(inner, attr):
-                layers = getattr(inner, attr)
-                for i, layer in enumerate(layers):
-                    if i in self._original_forwards:
-                        layer.__call__ = self._original_forwards[i]
-                break
-        
-        self._original_forwards.clear()
-        self._enabled = False
+        for remove in self._remove_hooks:
+            remove()
+        self._remove_hooks.clear()
     
     def __enter__(self):
         self.enable()
