@@ -74,8 +74,12 @@ class UniversalModelAccess:
     
     def _detect_architecture(self):
         """Auto-detect model architecture and find layers/embeddings."""
-        # Get inner model (most wrap in .model)
-        if hasattr(self.model, 'model'):
+        # Get inner model — handle multiple nesting patterns
+        # Qwen3.5/3.6 vision: model.language_model.model
+        if hasattr(self.model, 'language_model'):
+            lm = self.model.language_model
+            self._inner = lm.model if hasattr(lm, 'model') else lm
+        elif hasattr(self.model, 'model'):
             self._inner = self.model.model
         elif hasattr(self.model, 'transformer'):
             self._inner = self.model.transformer
