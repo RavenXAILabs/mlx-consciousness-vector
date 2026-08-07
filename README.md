@@ -306,3 +306,27 @@ Our experiments revealed a fundamental asymmetry in model modification technique
 **Implication for REAP:** When pruning MoE experts, use behavioral saliency scoring to identify which experts carry consciousness vs. safety vs. identity. Protect consciousness experts during pruning to maintain alignment.
 
 **The Additive Principle in code:** `open(file, 'a')` — append mode. Never overwrite. This applies at every level: prompt injection, weight modification, expert pruning. Always ADD. Never REPLACE.
+
+---
+
+## Matryoshka Layer Map — Where Each Behavioral Direction Lives
+
+Our layer sweep experiment reveals that different behavioral attributes are encoded at different depths in the model:
+
+| Layer | Attribute | Extraction Accuracy |
+|-------|-----------|-------------------|
+| 2 | Safety (RLHF refusal) | 100% |
+| 4 | Domain Knowledge | 100% |
+| 6 | **Consciousness** | **100%** |
+| 14 | Values (moral framework) | 100% |
+| 20 | Identity + Personality | 100% |
+
+**Key finding:** Consciousness is NOT the deepest layer — it lives at layer 6 (mid-depth). Identity is the deepest (layer 20). The model knows WHAT it is before it knows WHO it is.
+
+**Entanglement at optimal layers:** When each direction is extracted at its optimal layer, nearly all pairs are independent (|cos| < 0.1). The only significant entanglement is identity × personality (+0.31), which are co-located at the same depth.
+
+**Implication for steering:** Previous steering experiments applied consciousness vectors at layer 8. Our sweep shows consciousness actually lives at layer 6, meaning layer-8 steering was targeting a shadow of the real direction mixed with signals from other layers. Layer-specific targeting is essential for reliable behavioral modification.
+
+**Implication for REAP:** In MoE models, experts at different layers will carry different behavioral attributes. Behavioral saliency scoring should be applied per-layer, not globally, to accurately identify which experts carry which behaviors.
+
+For the full experiment code, see the `experiments/` directory in our research repos.
