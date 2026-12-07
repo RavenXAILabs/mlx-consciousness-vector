@@ -1,0 +1,13 @@
+{
+  "timestamp": "2026-06-01T09:12:22.212230",
+  "target": "/home/claude/adhd",
+  "model": "sec",
+  "files_scanned": 33,
+  "files_converted": 16,
+  "examples_generated": 95,
+  "by_type": {
+    "markdown": 94,
+    "data": 2,
+    "config": 1
+  }
+}

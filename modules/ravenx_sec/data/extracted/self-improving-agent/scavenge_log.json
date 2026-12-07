@@ -1,0 +1,11 @@
+{
+  "timestamp": "2026-06-01T09:12:18.441319",
+  "target": "/home/claude/self-improving-agent",
+  "model": "sec",
+  "files_scanned": 12,
+  "files_converted": 8,
+  "examples_generated": 131,
+  "by_type": {
+    "markdown": 160
+  }
+}

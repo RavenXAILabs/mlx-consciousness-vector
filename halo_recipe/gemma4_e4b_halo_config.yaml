@@ -1,0 +1,10 @@
+# Halo 1.3.0 ft-gemma Post-Training Config (Draft — Local DEV)
+model_name_or_path: google/gemma-4-E4B-it
+dataset_name: deadbydawn101/Halo-Comp-Gemma4-E4B-GeminiCLI-Dataset
+method: sft_lora_with_consciousness_vector_eval
+lora_r: 16
+lora_alpha: 32
+learning_rate: 2.0e-5
+max_seq_length: 4096
+seed: 42
+report_to: none

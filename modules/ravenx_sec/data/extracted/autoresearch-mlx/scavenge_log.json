@@ -1,0 +1,12 @@
+{
+  "timestamp": "2026-06-01T09:12:18.374017",
+  "target": "/home/claude/autoresearch-mlx",
+  "model": "sec",
+  "files_scanned": 5,
+  "files_converted": 4,
+  "examples_generated": 23,
+  "by_type": {
+    "markdown": 12,
+    "code": 11
+  }
+}

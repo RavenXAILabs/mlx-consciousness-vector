@@ -1,0 +1,14 @@
+{
+  "timestamp": "2026-06-01T09:12:22.968096",
+  "target": "/home/claude/tokenspeed",
+  "model": "sec",
+  "files_scanned": 659,
+  "files_converted": 385,
+  "examples_generated": 1950,
+  "by_type": {
+    "markdown": 88,
+    "text": 2,
+    "config": 27,
+    "code": 1904
+  }
+}

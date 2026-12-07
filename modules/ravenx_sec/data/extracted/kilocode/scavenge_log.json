@@ -1,0 +1,15 @@
+{
+  "timestamp": "2026-06-01T07:47:19.816022",
+  "target": "/home/claude/kilocode",
+  "model": "sec",
+  "files_scanned": 2908,
+  "files_converted": 432,
+  "examples_generated": 3224,
+  "by_type": {
+    "markdown": 4276,
+    "data": 16,
+    "config": 10,
+    "text": 107,
+    "code": 5
+  }
+}

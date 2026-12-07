@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+dist/
+build/
+results/
+models/
+# data/*.json  # keep test data in repo
+# data/*.jsonl
+.DS_Store

@@ -1,0 +1,13 @@
+{
+  "timestamp": "2026-06-01T09:12:18.496392",
+  "target": "/home/claude/self_improving_coding_agent",
+  "model": "sec",
+  "files_scanned": 125,
+  "files_converted": 87,
+  "examples_generated": 743,
+  "by_type": {
+    "markdown": 21,
+    "code": 816,
+    "text": 1
+  }
+}

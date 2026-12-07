@@ -1,0 +1,11 @@
+{
+  "timestamp": "2026-06-01T20:14:12.144339",
+  "target": "/home/claude/RavenX-Sec/deploy",
+  "model": "sec",
+  "files_scanned": 1,
+  "files_converted": 1,
+  "examples_generated": 10,
+  "by_type": {
+    "markdown": 10
+  }
+}

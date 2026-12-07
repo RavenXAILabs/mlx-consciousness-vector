@@ -1,0 +1,13 @@
+{
+  "timestamp": "2026-06-01T09:12:22.488848",
+  "target": "/home/claude/get-shit-done-redux",
+  "model": "sec",
+  "files_scanned": 988,
+  "files_converted": 417,
+  "examples_generated": 4230,
+  "by_type": {
+    "markdown": 5546,
+    "data": 9,
+    "config": 11
+  }
+}

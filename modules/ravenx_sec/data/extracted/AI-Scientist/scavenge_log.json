@@ -1,0 +1,15 @@
+{
+  "timestamp": "2026-06-01T09:12:18.665975",
+  "target": "/home/claude/AI-Scientist",
+  "model": "sec",
+  "files_scanned": 1697,
+  "files_converted": 966,
+  "examples_generated": 6737,
+  "by_type": {
+    "markdown": 36,
+    "code": 166,
+    "text": 5930,
+    "csv": 884,
+    "data": 4
+  }
+}

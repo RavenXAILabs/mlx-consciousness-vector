@@ -1,0 +1,12 @@
+{
+  "timestamp": "2026-06-01T07:47:02.852241",
+  "target": "/home/claude/gemma-skills",
+  "model": "sec",
+  "files_scanned": 7,
+  "files_converted": 3,
+  "examples_generated": 17,
+  "by_type": {
+    "markdown": 13,
+    "text": 4
+  }
+}

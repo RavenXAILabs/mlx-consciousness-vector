@@ -1,0 +1,13 @@
+{
+  "timestamp": "2026-06-01T07:47:20.391809",
+  "target": "/home/claude/openclaude",
+  "model": "sec",
+  "files_scanned": 2000,
+  "files_converted": 37,
+  "examples_generated": 310,
+  "by_type": {
+    "markdown": 365,
+    "data": 2,
+    "code": 23
+  }
+}

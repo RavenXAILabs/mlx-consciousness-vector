@@ -1,0 +1,12 @@
+{
+  "timestamp": "2026-06-01T09:12:22.275615",
+  "target": "/home/claude/brane-code",
+  "model": "sec",
+  "files_scanned": 1355,
+  "files_converted": 9,
+  "examples_generated": 11,
+  "by_type": {
+    "markdown": 10,
+    "code": 8
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "timestamp": "2026-06-01T20:14:12.191074",
+  "target": "/home/claude/RavenX-Sec/training",
+  "model": "sec",
+  "files_scanned": 2,
+  "files_converted": 2,
+  "examples_generated": 14,
+  "by_type": {
+    "code": 14
+  }
+}

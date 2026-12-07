@@ -1,0 +1,11 @@
+{
+  "timestamp": "2026-06-01T20:14:12.040489",
+  "target": "/home/claude/RavenX-Sec/tools",
+  "model": "sec",
+  "files_scanned": 13,
+  "files_converted": 13,
+  "examples_generated": 59,
+  "by_type": {
+    "code": 62
+  }
+}

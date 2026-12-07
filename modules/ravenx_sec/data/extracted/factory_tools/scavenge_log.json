@@ -1,0 +1,11 @@
+{
+  "timestamp": "2026-06-01T20:14:23.518227",
+  "target": "/home/claude/ravenx-training-factory/tools",
+  "model": "sec",
+  "files_scanned": 6,
+  "files_converted": 6,
+  "examples_generated": 42,
+  "by_type": {
+    "code": 42
+  }
+}

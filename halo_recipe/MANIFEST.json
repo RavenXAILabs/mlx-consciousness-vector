@@ -1,0 +1,50 @@
+{
+  "name": "mlx-consciousness-vector-halo-super-repo",
+  "branch": "feat/halo-super-repo",
+  "license": "Apache-2.0",
+  "halo_track": "ft-gemma",
+  "base_model": "google/gemma-4-E4B-it",
+  "components": [
+    {
+      "target": "root",
+      "repo": "RavenXAILabs/mlx-consciousness-vector",
+      "sha": "b6fd9fafa19e2bbd000dca1bf64ec24f5d01c8ae",
+      "public": true
+    },
+    {
+      "target": "modules/stolen_thoughts",
+      "repo": "RavenXAILabs/ravenx-stolen-thoughts",
+      "sha": "2a3219ef7626a8fdc6707f95b4fa347755fdef80",
+      "public": true,
+      "files_copied": 7
+    },
+    {
+      "target": "modules/openmythos",
+      "repo": "RavenXAILabs/OpenMythos-MLX",
+      "sha": "cc3537acda369116d705e3d9d2eb906451c0e9e7",
+      "public": true,
+      "files_copied": 15
+    },
+    {
+      "target": "modules/conjecturebench",
+      "repo": "RavenXAILabs/ravenx-conjecturebench",
+      "sha": "c63db86ed73f8963f249afeefea9be0294584107",
+      "public": true,
+      "files_copied": 14
+    },
+    {
+      "target": "modules/ravenx_sec",
+      "repo": "RavenXAILabs/RavenX-Sec",
+      "sha": "aadbef879c59ef79a7a383ccd9ce5e6412409b5d",
+      "public": true,
+      "files_copied": 102
+    },
+    {
+      "target": "engines/lily",
+      "repo": "RavenXAILabs/lily-engine",
+      "sha": "856f0a0a6ba7c80ab35116bf50748d30f58946db",
+      "public": true,
+      "files_copied": 67
+    }
+  ]
+}

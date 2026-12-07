@@ -1,0 +1,15 @@
+{
+  "timestamp": "2026-06-01T07:47:02.897074",
+  "target": "/home/claude/hermes-agent",
+  "model": "sec",
+  "files_scanned": 4077,
+  "files_converted": 3203,
+  "examples_generated": 42929,
+  "by_type": {
+    "code": 25493,
+    "markdown": 29088,
+    "config": 95,
+    "data": 16,
+    "text": 3
+  }
+}

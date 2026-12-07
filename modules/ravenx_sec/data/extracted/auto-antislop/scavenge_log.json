@@ -1,0 +1,14 @@
+{
+  "timestamp": "2026-06-01T09:12:24.410953",
+  "target": "/home/claude/auto-antislop",
+  "model": "sec",
+  "files_scanned": 31,
+  "files_converted": 24,
+  "examples_generated": 78,
+  "by_type": {
+    "markdown": 14,
+    "code": 56,
+    "config": 7,
+    "data": 1
+  }
+}

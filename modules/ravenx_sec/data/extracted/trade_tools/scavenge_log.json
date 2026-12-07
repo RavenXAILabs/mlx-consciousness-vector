@@ -1,0 +1,11 @@
+{
+  "timestamp": "2026-06-01T20:14:23.573097",
+  "target": "/home/claude/RavenX-Trade/tools",
+  "model": "sec",
+  "files_scanned": 7,
+  "files_converted": 7,
+  "examples_generated": 37,
+  "by_type": {
+    "code": 37
+  }
+}

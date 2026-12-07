@@ -1,0 +1,14 @@
+{
+  "timestamp": "2026-06-01T09:12:21.321811",
+  "target": "/home/claude/AutoResearchClaw",
+  "model": "sec",
+  "files_scanned": 677,
+  "files_converted": 517,
+  "examples_generated": 3639,
+  "by_type": {
+    "markdown": 1271,
+    "config": 86,
+    "code": 2453,
+    "data": 44
+  }
+}

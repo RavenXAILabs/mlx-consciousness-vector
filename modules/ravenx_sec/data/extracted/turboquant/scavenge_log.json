@@ -1,0 +1,12 @@
+{
+  "timestamp": "2026-06-01T07:47:02.780482",
+  "target": "/home/claude/turboquant-mlx",
+  "model": "sec",
+  "files_scanned": 20,
+  "files_converted": 18,
+  "examples_generated": 304,
+  "by_type": {
+    "code": 247,
+    "markdown": 59
+  }
+}

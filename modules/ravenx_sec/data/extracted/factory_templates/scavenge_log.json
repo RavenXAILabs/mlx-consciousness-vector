@@ -1,0 +1,12 @@
+{
+  "timestamp": "2026-06-01T20:14:23.449492",
+  "target": "/home/claude/ravenx-training-factory/templates",
+  "model": "sec",
+  "files_scanned": 42,
+  "files_converted": 40,
+  "examples_generated": 151,
+  "by_type": {
+    "markdown": 219,
+    "code": 26
+  }
+}
